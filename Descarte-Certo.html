@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descarte Certo - Pilhas e Baterias</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f0;
+            color: #1a2e1a;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2d6a2d, #1a4a1a);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .info-box {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-left: 6px solid #ff8c00;
+        }
+
+        .info-box h2 {
+            color: #ff8c00;
+            margin-bottom: 1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: transform 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #2d6a2d;
+            margin-bottom: 0.75rem;
+        }
+
+        .search-section {
+            background: #e8f0e8;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #cce0cc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        button {
+            background: #ff8c00;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #e07a00;
+        }
+
+        .places-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .place-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .place-name {
+            font-weight: bold;
+            color: #1a4a1a;
+        }
+
+        .place-address {
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .badge {
+            background: #2d6a2d;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        footer {
+            background: #1a2e1a;
+            color: #ccc;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .tip {
+            background: #fff3e0;
+            border-radius: 12px;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 4px solid #ff8c00;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1rem;
+            }
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔋 Descarte Certo</h1>
+        <p>Encontre onde descartar pilhas e baterias corretamente</p>
+    </header>
+
+    <div class="container">
+        <div class="info-box">
+            <h2>⚠️ Por que descartar pilhas no lixo comum é um perigo?</h2>
+            <p>Pilhas contêm metais pesados como <strong>mercúrio, chumbo, cádmio e lítio</strong>. Quando vão para aterros, esses metais contaminam o solo e a água por décadas, podendo causar danos neurológicos, renais e câncer em seres humanos. Uma única pilha botão pode contaminar até <strong>600 mil litros de água</strong>.</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>📍 Onde descartar?</h3>
+                <ul style="margin-left: 1.2rem; line-height: 1.6;">
+                    <li>Lojas de eletrônicos</li>
+                    <li>Supermercados</li>
+                    <li>Ecopontos municipais</li>
+                    <li>Assistências técnicas</li>
+                    <li>Unidades de saúde (algumas)</li>
+                    <li>Lojas de material de construção</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🔧 Como preparar</h3>
+                <ol style="margin-left: 1.2rem; line-height: 1.6;">
+                    <li>Cole fita isolante nos terminais (+ e -)</li>
+                    <li>Guarde em pote separado</li>
+                    <li>Nunca queime ou desmonte</li>
+                    <li>Fora do alcance de crianças</li>
+                </ol>
+            </div>
+            <div class="card">
+                <h3>📱 Apps úteis</h3>
+                <p><strong>eCycle</strong> - encontra pontos de coleta</p>
+                <p><strong>Recicla Sampa</strong> (SP)</p>
+                <p><strong>Coleta Legal</strong> (RJ)</p>
+                <p><strong>Descarte Correto</strong> (BH)</p>
+            </div>
+        </div>
+
+        <div class="search-section">
+            <h2 style="margin-bottom: 1rem;">🗺️ Pontos de coleta perto de você</h2>
+            <div class="search-bar">
+                <input type="text" id="citySearch" placeholder="Digite sua cidade (ex: São Paulo, Rio de Janeiro, Belo Horizonte...)" value="São Paulo">
+                <button onclick="searchPlaces()">Buscar pontos</button>
+                <button onclick="useMyLocation()" style="background:#2d6a2d;">📍 Usar minha localização</button>
+            </div>
+            <div id="results" class="places-list">
+                <!-- Resultados dinâmicos -->
+            </div>
+            <div class="tip">
+                💡 <strong>Dica:</strong> Se não encontrar pontos na sua cidade, guarde as pilhas em um pote lacrado e leve até um ponto de coleta em uma cidade vizinha ou quando viajar. Nunca jogue no lixo comum!
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h2>📜 Legislação e Logística Reversa</h2>
+            <p>A <strong>Lei 12.305/2010</strong> (Política Nacional de Resíduos Sólidos) obriga fabricantes, importadores e comerciantes de pilhas a fornecerem pontos de coleta gratuitos. Se uma loja de eletrônicos ou supermercado se recusar a receber suas pilhas usadas, denuncie ao Ministério Público ou à secretaria de meio ambiente do seu estado.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>🔋 Descarte Certo - Informação para um futuro sem contaminação</p>
+        <p style="margin-top: 0.5rem;">Dúvidas? Ligue 0800 555 123 - Linha Verde | <a href="#" style="color:#ff8c00;">www.descartecerto.org</a></p>
+    </footer>
+
+    <script>
+        // Base de dados simulada de pontos de coleta (expansível)
+        const collectionPoints = {
+            "são paulo": [
+                { name: "Magazine Luiza - Paulista", address: "Av. Paulista, 2000 - Bela Vista", type: "Loja" },
+                { name: "Ecoponto Santo Amaro", address: "Rua Amador Bueno, 500 - Santo Amaro", type: "Ecoponto" },
+                { name: "Americanas - Centro", address: "Rua 25 de Março, 300 - Centro", type: "Loja" },
+                { name: "UBS Jardim Ângela", address: "Estrada da Baronesa, 800 - Jardim Ângela", type: "Unidade de Saúde" }
+            ],
+            "rio de janeiro": [
+                { name: "Ecoponto Botafogo", address: "Rua Voluntários da Pátria, 45 - Botafogo", type: "Ecoponto" },
+                { name: "Lojas Americanas - Barra", address: "Av. das Américas, 5000 - Barra da Tijuca", type: "Loja" },
+                { name: "Supermercado Zona Sul - Copacabana", address: "Rua Siqueira Campos, 120 - Copacabana", type: "Supermercado" }
+            ],
+            "belo horizonte": [
+                { name: "Ecoponto Pampulha", address: "Av. Antônio Carlos, 5000 - Pampulha", type: "Ecoponto" },
+                { name: "Magazine Luiza - Centro", address: "Rua Rio de Janeiro, 200 - Centro", type: "Loja" },
+                { name: "UBS Leste", address: "Rua Itapetinga, 300 - Leste", type: "Unidade de Saúde" }
+            ],
+            "curitiba": [
+                { name: "Ecoponto Cajuru", address: "Rua Francisco Nunes, 1500 - Cajuru", type: "Ecoponto" },
+                { name: "Fast Shop - Shopping Mueller", address: "Av. Cândido de Abreu, 127 - Centro Cívico", type: "Loja" }
+            ],
+            "porto alegre": [
+                { name: "Ecoponto Menino Deus", address: "Av. José de Alencar, 800 - Menino Deus", type: "Ecoponto" },
+                { name: "Lojas Americanas - Centro", address: "Rua dos Andradas, 1500 - Centro", type: "Loja" }
+            ],
+            "salvador": [
+                { name: "Ecoponto Pituba", address: "Av. Paulo VI, 2000 - Pituba", type: "Ecoponto" },
+                { name: "Magazine Luiza - Shopping Barra", address: "Av. Centenário, 500 - Barra", type: "Loja" }
+            ],
+            "brasília": [
+                { name: "Ecoponto Asa Sul", address: "CLS 104 Bloco A - Asa Sul", type: "Ecoponto" },
+                { name: "Supermercado Dona - Taguatinga", address: "QNB 18, 5 - Taguatinga", type: "Supermercado" }
+            ]
+        };
+
+        function searchPlaces() {
+            let city = document.getElementById("citySearch").value.toLowerCase().trim();
+            if (city === "") {
+                document.getElementById("results").innerHTML = "<div class='place-item'>Digite uma cidade para buscar.</div>";
+                return;
+            }
+
+            // Tenta encontrar a cidade (ignora acentos basicamente)
+            let found = false;
+            for (let key in collectionPoints) {
+                if (city.includes(key) || key.includes(city)) {
+                    displayResults(collectionPoints[key], key);
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                document.getElementById("results").innerHTML = `
+                    <div class="place-item">
+                        <div>
+                            <div class="place-name">⚠️ Nenhum ponto cadastrado para "${city}" ainda.</div>
+                            <div class="place-address">Tente buscar: São Paulo, Rio de Janeiro, Belo Horizonte, Curitiba, Porto Alegre, Salvador ou Brasília.</div>
+                        </div>
+                        <div class="badge">Sugira pontos</div>
+                    </div>
+                    <div class="tip">
+                        📢 <strong>Não encontrou?</strong> Entre em contato com a prefeitura da sua cidade. Muitos ecopontos não estão em mapas públicos. Use o app eCycle para mais resultados.
+                    </div>
+                `;
+            }
+        }
+
+        function displayResults(points, cityName) {
+            let html = `<div style="margin-bottom: 1rem; font-weight: bold;">📍 Pontos de coleta em ${cityName.toUpperCase()}:</div>`;
+            points.forEach(p => {
+                html += `
+                    <div class="place-item">
+                        <div>
+                            <div class="place-name">${p.name}</div>
+                            <div class="place-address">${p.address}</div>
+                        </div>
+                        <div class="badge">${p.type}</div>
+                    </div>
+                `;
+            });
+            html += `<div class="tip">✅ Lembre-se: cole fita isolante nos terminais antes de levar as pilhas ao ponto de coleta.</div>`;
+            document.getElementById("results").innerHTML = html;
+        }
+
+        function useMyLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(async (position) => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    // Aqui você poderia integrar com API real do Google Places ou OpenStreetMap
+                    // Por simplicidade, vamos sugerir procurar por cidade via reverse geocoding (simulado)
+                    document.getElementById("citySearch").value = "São Paulo (próximo a você)";
+                    searchPlaces();
+                    document.getElementById("results").innerHTML += `<div class="tip">📍 Com sua localização real, poderíamos mostrar pontos num raio de 5 km. Em breve essa função estará integrada com Google Places API. Por enquanto, use o campo de busca por cidade.</div>`;
+                }, () => {
+                    document.getElementById("results").innerHTML = "<div class='place-item'>Não foi possível obter sua localização. Ative o GPS e tente novamente.</div>";
+                });
+            } else {
+                document.getElementById("results").innerHTML = "<div class='place-item'>Seu navegador não suporta geolocalização. Use a busca por cidade.</div>";
+            }
+        }
+
+        // Carrega resultado inicial
+        searchPlaces();
+    </script>
+</body>
+</html>
